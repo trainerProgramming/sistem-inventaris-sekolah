@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang - Sistem Inventaris Sekolah</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <script src="js/sidebar-template.js"></script>
+            <script>document.write(sidebarTemplate);</script>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" id="open-sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-title">Sistem Inventaris Sekolah</div>
+            </header>
+
+            <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Tentang Aplikasi</h1>
+                <p class="page-subtitle">Informasi profil dan panduan sistem inventaris sekolah</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div class="card about-content">
+                <h2 class="card-title">Profil Pembuat</h2>
+                <p>Aplikasi ini dikembangkan untuk memenuhi tugas proyek akhir kelas Web Development dengan mengimplementasikan HTML5, CSS3, Vanilla JavaScript, dan konsep LocalStorage.</p>
+                
+                <h3>Informasi Sistem</h3>
+                <ul>
+                    <li><strong>Proyek:</strong> Sistem Inventaris Sekolah (SIS)</li>
+                    <li><strong>Versi:</strong> 1.0.0</li>
+                    <li><strong>Teknologi:</strong> HTML, CSS, Vanilla JS</li>
+                    <li><strong>Libraries:</strong> Grid.js (DataTables), SweetAlert2, Chart.js</li>
+                </ul>
+            </div>
+
+            <div class="card about-content">
+                <h2 class="card-title">Panduan Singkat Penggunaan</h2>
+                <p>Berikut adalah panduan bagi staf sekolah untuk menggunakan sistem ini:</p>
+                
+                <ul>
+                    <li><strong>Melihat Ringkasan Data:</strong> Buka halaman <em>Dashboard</em> untuk memantau total barang, jumlah barang baik, dan barang rusak, serta melihat grafik stok tiap kategori.</li>
+                    <li><strong>Menambah Barang:</strong> Buka halaman <em>Inventaris</em>, isi form dengan nama, kategori, stok, dan kondisi barang, lalu klik <strong>Simpan Data</strong>. Field bertanda asterisk (*) wajib diisi.</li>
+                    <li><strong>Mencari Barang:</strong> Gunakan kolom pencarian di bagian kanan atas tabel pada halaman <em>Inventaris</em>.</li>
+                    <li><strong>Mengedit/Menghapus:</strong> Pada tabel inventaris, klik tombol berwarna biru (Edit) atau merah (Hapus) pada tabel di baris barang yang diinginkan. Data akan terbarui secara <em>real-time</em>.</li>
+                </ul>
+                
+                <p><em>*Catatan Khusus: Semua data disimpan secara lokal pada browser di perangkat (LocalStorage). Jika sejarah browser dihapus (Clear Data/Cache), maka data inventaris juga akan ikut terhapus otomatis.</em></p>
+            </div>
+        </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

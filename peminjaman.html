@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Peminjaman - SIS Enterprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gridjs-container { font-family: 'Inter', sans-serif; font-size: 0.95rem; }
+        .gridjs-td .btn { margin-right: 0.5rem; }
+        .gridjs-td { white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <script src="js/sidebar-template.js"></script>
+            <script>document.write(sidebarTemplate);</script>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" id="open-sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-title">Sistem Inventaris Sekolah</div>
+            </header>
+
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Transaksi Peminjaman</h1>
+                        <p class="page-subtitle">Kelola dan lacak riwayat peminjaman barang oleh siswa atau staf.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title" id="form-title">Catat Peminjaman Baru</h2>
+                    <form id="form-peminjaman">
+                        <input type="hidden" id="pinjam-id">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nama_peminjam">Nama Peminjam <span class="required">*</span></label>
+                                <input type="text" id="nama_peminjam" class="form-control" placeholder="Contoh: Budi (Kelas 11A)" autofocus required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="barang_id">Barang yang Dipinjam <span class="required">*</span></label>
+                                <select id="barang_id" class="form-control" required>
+                                    <option value="" disabled selected>Memuat Data Barang...</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="jumlah">Jumlah Pinjam <span class="required">*</span></label>
+                                <input type="number" id="jumlah" class="form-control" placeholder="0" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tanggal_pinjam">Tanggal Pinjam <span class="required">*</span></label>
+                                <input type="date" id="tanggal_pinjam" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group" style="display: none;" id="status-group">
+                                <label for="status">Status Peminjaman</label>
+                                <select id="status" class="form-control" disabled>
+                                    <option value="Dipinjam">Dipinjam (Stok Dikurangi)</option>
+                                    <option value="Kembali">Kembali (Stok Normal)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-warning" id="btn-cancel" style="display: none;">
+                                <i class="fa-solid fa-xmark"></i> Batal
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="btn-submit">
+                                <i class="fa-solid fa-save"></i> Simpan Transaksi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Riwayat Transaksi</h2>
+                    <div id="table-wrapper"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gridjs/dist/gridjs.umd.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/peminjaman.js"></script>
+</body>
+</html>

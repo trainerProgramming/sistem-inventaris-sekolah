@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Supplier - SIS Enterprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gridjs-container { font-family: 'Inter', sans-serif; font-size: 0.95rem; }
+        .gridjs-td .btn { margin-right: 0.5rem; }
+        .gridjs-td { white-space: nowrap; }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <script src="js/sidebar-template.js"></script>
+            <script>document.write(sidebarTemplate);</script>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-toggle" id="open-sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-title">Sistem Inventaris Sekolah</div>
+            </header>
+
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Master Supplier</h1>
+                        <p class="page-subtitle">Kelola kontak vendor pihak ketiga yang mensuplai aset.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title" id="form-title">Tambah Supplier</h2>
+                    <form id="form-supplier">
+                        <input type="hidden" id="supplier-id">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="namatoko">Nama Supplier <span class="required">*</span></label>
+                                <input type="text" id="namatoko" class="form-control" placeholder="Contoh: CV Jaya Teknik" autofocus required>
+                            </div>
+                            <div class="form-group">
+                                <label for="kontak">Kontak/No. Telp <span class="required">*</span></label>
+                                <input type="tel" id="kontak" class="form-control" placeholder="0812-XXXX-XXXX" required>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="alamat">Alamat Lengkap</label>
+                                <textarea id="alamat" class="form-control" rows="3" placeholder="Jl. Raya Utama No.12."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-warning" id="btn-cancel" style="display: none;">
+                                <i class="fa-solid fa-xmark"></i> Batal
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="btn-submit">
+                                <i class="fa-solid fa-save"></i> Simpan Data
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Daftar Supplier</h2>
+                    <div id="table-wrapper"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gridjs/dist/gridjs.umd.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/supplier.js"></script>
+</body>
+</html>
